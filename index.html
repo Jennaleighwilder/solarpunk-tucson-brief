@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0c">
+<title>Solarpunk Solutions · Tucson Off-Grid Mobile Brief · FB-08</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..600&family=Source+Sans+3:wght@300..700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Serif+SC:wght@300..500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#0a0a0c;
+    --bg-2:#13131a;
+    --panel:#16161d;
+    --bone:#ece8dd;
+    --bone-2:#bdb8a8;
+    --muted:#8f8a7e;
+    --faint:#5a574d;
+    --line:rgba(236,232,221,.08);
+    --line-2:rgba(236,232,221,.16);
+    --brass:#b89968;
+    --brass-2:#d4b989;
+    --celadon:#7aa08e;
+    --celadon-2:#9dbdb0;
+    --alarm:#ff3838;
+    --alarm-2:#c84a3e;
+    /* Tucson signature — desert sand + military olive */
+    --sand:#c4a878;
+    --sand-2:#e8d3a8;
+    --olive:#4d5128;
+    --olive-2:#7a8259;
+    --olive-3:#a5ad7e;
+    --rust:#a1522d;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+    --sans:'Source Sans 3','Noto Sans SC',system-ui,sans-serif;
+    --display:'Source Serif 4','Noto Serif SC',Georgia,serif;
+    --cn:'Noto Serif SC',serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--bg);color:var(--bone);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative;min-height:100vh;overscroll-behavior-y:none;font-weight:300}
+
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(1500px 1000px at 80% -10%,rgba(161,82,45,.08),transparent 60%),
+      radial-gradient(1100px 700px at 0% 110%,rgba(122,130,89,.06),transparent 60%),
+      repeating-linear-gradient(0deg,rgba(236,232,221,.012) 0,rgba(236,232,221,.012) 1px,transparent 1px,transparent 3px)}
+  body::after{content:"";position:fixed;left:0;right:0;top:0;height:1px;z-index:50;pointer-events:none;
+    background:linear-gradient(90deg,transparent,var(--sand) 50%,transparent);opacity:.45}
+
+  .wrap{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:0 28px}
+
+  /* ============== HEADER ============== */
+  header.top{display:flex;align-items:center;justify-content:space-between;padding:24px 28px;margin-top:24px;border:1px solid var(--line);background:rgba(22,22,29,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .mark{display:flex;align-items:center;gap:14px}
+  .mark-stamp{width:36px;height:36px;flex:none;border:1.5px solid var(--sand);display:flex;align-items:center;justify-content:center;transform:rotate(-3deg);background:rgba(196,168,120,.08)}
+  .mark-stamp span{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--sand);letter-spacing:.06em;line-height:1}
+  .mark-text{display:flex;flex-direction:column;gap:2px}
+  .mark-text .ent{font-family:var(--display);font-weight:500;font-size:14px;letter-spacing:.18em;color:var(--bone)}
+  .mark-text .sub{font-family:var(--mono);font-size:10px;letter-spacing:.28em;color:var(--faint);text-transform:uppercase}
+  .doc-id{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:right;line-height:1.6}
+  .doc-id b{color:var(--bone);font-weight:500}
+  .doc-id .accent{color:var(--sand);font-weight:600;letter-spacing:.22em}
+  .xref{display:block;font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.18em;border-left:2px solid var(--sand);padding-left:8px;margin-top:6px}
+  .xref a{color:var(--brass-2);text-decoration:none}
+
+  /* ============== HERO ============== */
+  .hero{padding:72px 64px 56px;margin:36px 0 0;background:rgba(22,22,29,.94);border:1px solid var(--line);position:relative;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .hero::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--olive) 0,var(--sand) 50%,var(--rust) 100%);opacity:.6}
+  .eyebrow{display:inline-flex;align-items:center;gap:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.36em;text-transform:uppercase;color:var(--sand);margin-bottom:32px;padding:9px 18px;border:1px solid rgba(196,168,120,.4);background:rgba(196,168,120,.05);font-weight:500}
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--sand);box-shadow:0 0 10px var(--sand),0 0 24px rgba(196,168,120,.5);animation:emit 2.4s ease-in-out infinite}
+  @keyframes emit{0%,100%{opacity:1}50%{opacity:.5}}
+  .eyebrow .sep{color:var(--faint);font-weight:300}
+  .eyebrow .cn{font-family:var(--cn);font-size:12.5px;letter-spacing:.06em;color:var(--sand);text-transform:none;font-weight:300}
+
+  h1{font-family:var(--display);font-weight:400;letter-spacing:-.022em;font-size:clamp(40px,6.4vw,76px);line-height:1.04;color:var(--bone);max-width:20ch}
+  h1 .em{font-style:italic;font-weight:400;color:var(--sand-2);letter-spacing:-.018em;display:inline-block;text-shadow:0 0 36px rgba(196,168,120,.22)}
+  h1 .strike{text-decoration:line-through;text-decoration-color:var(--alarm-2);text-decoration-thickness:3px;color:var(--bone-2)}
+  h1 .cn-sub{display:block;margin-top:24px;font-family:var(--cn);font-weight:300;font-size:clamp(15px,1.4vw,20px);letter-spacing:.32em;color:var(--brass);opacity:.65}
+  .lede{margin:36px 0 0;color:var(--bone-2);font-size:17px;max-width:64ch;font-weight:300;line-height:1.7}
+  .lede b{color:var(--brass-2);font-weight:500}
+  .lede em{font-style:normal;color:var(--sand-2);font-weight:500}
+  .lede .alarm{color:var(--alarm-2);font-weight:500;font-style:normal}
+  .lede .ok{color:var(--celadon-2);font-weight:500;font-style:normal}
+
+  .tldr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
+  .tldr-cell{padding:24px;border:1px solid var(--line);background:rgba(10,10,12,.6)}
+  .tldr-cell.go{border-left:3px solid var(--celadon)}
+  .tldr-cell.stop{border-left:3px solid var(--alarm-2)}
+  .tldr-cell.bill{border-left:3px solid var(--sand)}
+  .tldr-cell .n{font-family:var(--mono);font-size:11px;letter-spacing:.22em;font-weight:600;margin-bottom:14px}
+  .tldr-cell.go .n{color:var(--celadon-2)}
+  .tldr-cell.stop .n{color:var(--alarm-2)}
+  .tldr-cell.bill .n{color:var(--sand)}
+  .tldr-cell .h{font-family:var(--display);font-weight:400;font-size:19px;letter-spacing:-.01em;color:var(--bone);margin-bottom:10px;line-height:1.25}
+  .tldr-cell .d{font-size:13px;color:var(--muted);line-height:1.6}
+  .tldr-cell .d b{color:var(--bone-2);font-weight:500}
+  .tldr-cell .d .num{font-family:var(--mono);color:var(--sand-2);font-weight:600;font-feature-settings:'tnum'}
+
+  section{margin-top:56px}
+  .sect-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+  .sect-head h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.6vw,42px);letter-spacing:-.02em;color:var(--bone)}
+  .sect-head .num{font-family:var(--mono);font-size:11px;letter-spacing:.32em;color:var(--sand);font-weight:500;text-transform:uppercase}
+  .sect-head .num b{color:var(--bone)}
+  .sect-intro{font-size:15.5px;color:var(--bone-2);max-width:64ch;line-height:1.7;margin-bottom:32px;font-weight:300}
+  .sect-intro b{color:var(--bone);font-weight:500}
+  .sect-intro a{color:var(--brass-2);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px}
+
+  /* ============== DECISION TREE (signature visual) ============== */
+  .tree-card{background:rgba(22,22,29,.94);border:1px solid var(--line);padding:48px;position:relative;overflow:hidden;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .tree-card::before{content:"FOUR OUTCOMES · 四个结果";position:absolute;top:18px;right:24px;font-family:var(--mono);font-size:9.5px;letter-spacing:.32em;color:var(--faint);text-transform:uppercase}
+  svg.tree{width:100%;height:auto;max-height:580px;display:block}
+  .tree-legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:24px;padding-top:24px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  .tree-legend span{display:inline-flex;align-items:center;gap:10px}
+  .tree-legend i{display:inline-block;width:12px;height:12px;border-radius:2px}
+
+  /* ============== VEHICLE PRICING ============== */
+  .vehicles-card{background:rgba(22,22,29,.94);border:1px solid var(--line);overflow:hidden;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .vh-row{display:grid;grid-template-columns:1.4fr 1fr 1fr 0.8fr 1.8fr;gap:0;border-bottom:1px solid var(--line);transition:background .15s}
+  .vh-row:last-child{border-bottom:0}
+  .vh-row:hover:not(.head){background:rgba(196,168,120,.025)}
+  .vh-row.head{background:rgba(10,10,12,.6);border-bottom:1px solid var(--line-2)}
+  .vh-row > div{padding:16px 18px;display:flex;align-items:center;border-right:1px solid var(--line);font-size:13px}
+  .vh-row > div:last-child{border-right:0}
+  .vh-row.head > div{font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:500;padding-top:14px;padding-bottom:14px}
+  .vh-model{font-family:var(--display);font-size:15px;color:var(--bone);font-weight:400;line-height:1.3;flex-direction:column;align-items:flex-start !important;gap:2px}
+  .vh-model small{font-family:var(--mono);font-size:9.5px;color:var(--faint);letter-spacing:.06em}
+  .vh-cell{font-family:var(--mono);font-size:12px;color:var(--bone-2);letter-spacing:.02em;font-feature-settings:'tnum'}
+  .vh-cell.weight{color:var(--bone-2)}
+  .vh-status{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;justify-content:center;font-weight:600}
+  .vh-status.ok{color:var(--celadon-2)}
+  .vh-status.flag{color:var(--brass-2)}
+  .vh-status.no{color:var(--alarm-2)}
+  .vh-note{color:var(--muted);font-size:12.5px;line-height:1.5;font-family:var(--sans)}
+  .vh-note b{color:var(--bone-2);font-weight:500}
+
+  /* ============== THE DISQUALIFIER ============== */
+  .disq-card{background:rgba(22,22,29,.94);border:1px solid rgba(200,74,62,.4);border-left:3px solid var(--alarm-2);padding:42px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:relative}
+  .disq-card::before{content:"DISQUALIFIER · 否决";position:absolute;top:24px;right:28px;font-family:var(--mono);font-size:10px;letter-spacing:.32em;color:var(--alarm-2);text-transform:uppercase;border:1px solid var(--alarm-2);padding:6px 10px;background:rgba(200,74,62,.05)}
+  .disq-head{font-family:var(--display);font-weight:400;font-size:clamp(22px,2.8vw,30px);letter-spacing:-.018em;color:var(--bone);margin-bottom:18px;max-width:30ch;line-height:1.2}
+  .disq-head em{font-style:italic;color:var(--alarm-2)}
+  .disq-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+  .disq-side{padding:22px 26px;background:rgba(10,10,12,.5);border:1px solid var(--line)}
+  .disq-side .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--alarm-2);text-transform:uppercase;font-weight:600;margin-bottom:12px}
+  .disq-side h4{font-family:var(--display);font-size:17px;font-weight:400;color:var(--bone);margin-bottom:10px;line-height:1.3}
+  .disq-side p{font-size:13.5px;color:var(--bone-2);line-height:1.6}
+  .disq-side p b{color:var(--bone);font-weight:500}
+  .disq-side .quote{font-family:var(--display);font-style:italic;font-size:13.5px;color:var(--alarm-2);line-height:1.55;margin-top:12px;padding-left:14px;border-left:2px solid var(--alarm-2)}
+
+  /* ============== OPPORTUNITY COST ============== */
+  .opp-card{background:rgba(22,22,29,.94);border:1px solid var(--line);padding:42px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .opp-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .opp-side{padding:28px;background:rgba(10,10,12,.5);border:1px solid var(--line)}
+  .opp-side.lose{border-left:3px solid var(--alarm-2)}
+  .opp-side.win{border-left:3px solid var(--celadon)}
+  .opp-side .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;margin-bottom:14px}
+  .opp-side.lose .lbl{color:var(--alarm-2)}
+  .opp-side.win .lbl{color:var(--celadon-2)}
+  .opp-side h4{font-family:var(--display);font-size:19px;font-weight:400;color:var(--bone);margin-bottom:18px;letter-spacing:-.01em}
+  .opp-line{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--bone-2);line-height:1.5}
+  .opp-line:last-of-type{border-bottom:0}
+  .opp-line .k{color:var(--muted)}
+  .opp-line .v{font-family:var(--mono);color:var(--bone);font-weight:500;font-feature-settings:'tnum';white-space:nowrap;margin-left:14px}
+  .opp-line.total{padding-top:14px;margin-top:8px;border-top:1px solid var(--line);font-weight:500}
+  .opp-line.total .k{color:var(--bone)}
+  .opp-side.lose .opp-line.total .v{color:var(--alarm-2)}
+  .opp-side.win .opp-line.total .v{color:var(--celadon-2)}
+
+  .opp-takeaway{margin-top:24px;padding:20px 24px;background:rgba(196,168,120,.05);border-left:3px solid var(--sand);font-size:14.5px;color:var(--bone-2);line-height:1.65}
+  .opp-takeaway b{color:var(--bone);font-weight:500}
+  .opp-takeaway em{font-style:normal;color:var(--sand-2);font-weight:500}
+
+  /* ============== TRIP STRUCTURE ============== */
+  .trip-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .trip-card{padding:32px;background:rgba(22,22,29,.94);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:relative}
+  .trip-card .day{position:absolute;top:24px;right:28px;font-family:var(--mono);font-size:10px;letter-spacing:.28em;color:var(--sand);font-weight:600;border:1px solid var(--sand);padding:5px 10px;background:rgba(196,168,120,.05)}
+  .trip-card .billable{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--celadon-2);text-transform:uppercase;font-weight:600;margin-bottom:10px}
+  .trip-card h4{font-family:var(--display);font-size:21px;font-weight:400;color:var(--bone);margin-bottom:14px;letter-spacing:-.01em;line-height:1.25}
+  .trip-card p{font-size:14px;color:var(--bone-2);line-height:1.65;margin-bottom:12px}
+  .trip-card p b{color:var(--bone);font-weight:500}
+  .trip-card ul{list-style:none;padding:0;margin-top:14px}
+  .trip-card li{padding:6px 0 6px 22px;font-size:13px;color:var(--muted);line-height:1.55;position:relative}
+  .trip-card li::before{content:"·";position:absolute;left:0;top:5px;font-family:var(--mono);color:var(--sand);font-size:14px;font-weight:600;line-height:1}
+  .trip-card li b{color:var(--bone-2);font-weight:500}
+
+  /* ============== RECEIPTS ============== */
+  .receipts{background:rgba(22,22,29,.94);border:1px solid var(--line);padding:36px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .receipts ol{list-style:none;counter-reset:rcpt}
+  .receipts li{counter-increment:rcpt;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:48px 1fr;gap:18px;align-items:start}
+  .receipts li:last-child{border-bottom:0}
+  .receipts li::before{content:counter(rcpt,decimal-leading-zero);font-family:var(--mono);color:var(--sand);font-size:11px;letter-spacing:.18em;font-weight:600;padding-top:3px}
+  .receipts .what{font-family:var(--display);font-size:14px;color:var(--bone);line-height:1.5;margin-bottom:6px}
+  .receipts .meta{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.04em}
+  .receipts .meta a{color:var(--brass-2);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px;word-break:break-all}
+  .receipts .meta .when{color:var(--bone-2)}
+
+  footer{margin:64px 0 40px;padding:28px;border:1px solid var(--line);background:rgba(22,22,29,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+  footer b{color:var(--bone-2);font-weight:500}
+  footer .meta{text-align:right}
+  footer a{color:var(--brass-2);text-decoration:none}
+
+  @media(max-width:980px){
+    .hero{padding:48px 28px 40px}
+    .tldr{grid-template-columns:1fr}
+    .disq-grid,.opp-grid,.trip-grid{grid-template-columns:1fr}
+    .vh-row{grid-template-columns:1.2fr 0.9fr 0.9fr 0.6fr 1.4fr}
+  }
+  @media(max-width:680px){
+    body::before{display:none}
+    .wrap{padding:0 18px}
+    header.top{padding:16px 18px;margin-top:16px;flex-direction:column;gap:14px;align-items:flex-start}
+    .doc-id{text-align:left}
+    .hero{padding:36px 22px 32px;margin-top:18px}
+    h1{font-size:clamp(30px,8vw,44px) !important;line-height:1.08}
+    .lede{font-size:15px}
+    .tree-card,.disq-card,.opp-card,.trip-card,.receipts{padding:24px 20px}
+    .vh-row{grid-template-columns:1fr;display:flex;flex-direction:column;padding:14px 0}
+    .vh-row > div{border-right:0;border-bottom:1px solid var(--line);padding:8px 18px;width:100%}
+    .vh-row > div:last-child{border-bottom:0}
+    .vh-row.head{display:none}
+    .vh-model::before{content:"VEHICLE · ";color:var(--faint);font-size:9px;letter-spacing:.2em}
+    .trip-card .day{position:static;display:inline-block;margin-bottom:10px}
+    footer{flex-direction:column;padding:20px}
+    footer .meta{text-align:left}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ============== HEADER ============== -->
+  <header class="top">
+    <div class="mark">
+      <div class="mark-stamp"><span>FB<br>08</span></div>
+      <div class="mark-text">
+        <div class="ent">SOLARPUNK · SOLUTIONS</div>
+        <div class="sub">Tucson scoping brief · Asheville NC</div>
+      </div>
+    </div>
+    <div class="doc-id">
+      <div>Doc · <b>FB-TUCSON-08</b></div>
+      <div>Prepared · <b>2026·06·12</b></div>
+      <div class="accent">For Vance + Michael · trip decision</div>
+      <div class="xref">XREF · <a href="https://solarpunk-field-briefs.vercel.app" target="_blank" rel="noopener">hub</a> · <a href="https://solarpunk-catl-brief.vercel.app" target="_blank" rel="noopener">FB-07 CATL</a></div>
+    </div>
+  </header>
+
+  <!-- ============== HERO ============== -->
+  <section class="hero">
+    <div class="eyebrow"><span class="dot"></span>Tucson scoping <span class="sep">·</span> <span class="cn">侦察任务</span> <span class="sep">·</span> 08 of N</div>
+    <h1>Take the meeting. Bill the trip.<br><span class="strike">Convert vehicles to EV.</span> <span class="em">Augment with solar.</span><span class="cn-sub">侦察 · 不做电动 · 太阳能加装</span></h1>
+    <p class="lede"><b>Take a paid scoping trip — don't commit to EV conversion work.</b> The Tucson prepper opportunity is real. The vehicles are real. The customer is real. <span class="alarm">But the EV conversion math doesn't pencil for 5-ton military vehicles</span> — the Hyper 9 motor doesn't have the power, and Cascadia-tier commercial-vehicle drives are <b>$25K–$45K custom-quote territory</b>, not job-shop economics. <span class="ok">What does pencil: solar + house-battery augmentation on his existing diesels.</span> That's Solarpunk's actual stack — inverter and battery integration, six published field briefs deep. Drive to Tucson, bill <em>$2,000/day + travel</em>, three days max, walk away with one solar-augmentation contract and the relationships in the AZ Military Vehicle Collector's Club. <em>Don't promise an LMTV EV.</em></p>
+
+    <div class="tldr">
+      <div class="tldr-cell bill">
+        <div class="n">01 · The trip</div>
+        <div class="h">Paid scoping · 3 days max.</div>
+        <div class="d">Bill <span class="num">$2,000/day</span> + travel + lodging. Drive vehicle inventory, scope the work, walk away with one signed contract or a clean pass. <b>Treat as consulting, not commitment</b>. Total trip revenue target: <span class="num">~$8K–$12K</span> before any conversion work begins.</div>
+      </div>
+      <div class="tldr-cell stop">
+        <div class="n">02 · The disqualifier</div>
+        <div class="h">Hyper 9 doesn't move 5-ton.</div>
+        <div class="d">NetGain themselves warn the Hyper 9 <b>"is not a good choice for vehicles with a gross weight of 3,500 lb or more."</b> HMMWV is 5,200 lb · LMTV is 19,500 lb. <b>EV conversion on these requires Cascadia HVH410/iM-425</b> — commercial-vehicle class, custom-quote, <span class="num">$25K–$45K motor + inverter alone</span>. Math breaks.</div>
+      </div>
+      <div class="tldr-cell go">
+        <div class="n">03 · What works</div>
+        <div class="h">Solar augmentation + house battery.</div>
+        <div class="d">Solarpunk's actual lane. <b>Solar trickle-charge his existing diesel starter batteries</b>, build a house-battery off the engine for camp power, mount rooftop PV on the cab. Realistic contract value: <span class="num">$5K–$15K per vehicle</span>. Repeatable. Uses every brief in the FB-01 → FB-06 series.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== SECTION 1 · THE DECISION TREE (signature visual) ============== -->
+  <section>
+    <div class="sect-head">
+      <h2>The four outcomes.</h2>
+      <div class="num"><b>01</b> · Trip decision tree</div>
+    </div>
+    <p class="sect-intro">A paid scoping trip resolves into one of four outcomes. Three are wins. One is a clean exit. <b>None require committing to EV conversion work before you see the vehicles in person.</b></p>
+
+    <div class="tree-card">
+      <svg class="tree" viewBox="0 0 1180 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <linearGradient id="sandGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c4a878" stop-opacity=".18"/>
+            <stop offset="100%" stop-color="#c4a878" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+
+        <!-- root node: take the trip -->
+        <g transform="translate(590,80)">
+          <rect x="-160" y="-44" width="320" height="88" fill="#13131a" stroke="#c4a878" stroke-width="2"/>
+          <text x="0" y="-20" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="2.5" fill="#c4a878" font-weight="600">START · PAID SCOPING TRIP</text>
+          <text x="0" y="2" text-anchor="middle" font-family="Source Serif 4" font-size="20" font-weight="400" fill="#ece8dd">3 days in Tucson</text>
+          <text x="0" y="22" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="2" fill="#bdb8a8">$2K/day + travel · $8K–$12K total</text>
+        </g>
+
+        <!-- decision lines fanning out -->
+        <g stroke="#5a574d" stroke-width="1.2" stroke-dasharray="5 4" opacity=".6" fill="none">
+          <line x1="590" y1="124" x2="170" y2="290"/>
+          <line x1="590" y1="124" x2="440" y2="290"/>
+          <line x1="590" y1="124" x2="740" y2="290"/>
+          <line x1="590" y1="124" x2="1010" y2="290"/>
+        </g>
+
+        <!-- outcome 1 (left, GREEN — best) -->
+        <g transform="translate(170,330)">
+          <rect x="-140" y="-50" width="280" height="120" fill="#13131a" stroke="#7aa08e" stroke-width="1.5"/>
+          <text x="0" y="-28" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="2.5" fill="#9dbdb0" font-weight="600">OUTCOME 01 · WIN</text>
+          <text x="0" y="-4" text-anchor="middle" font-family="Source Serif 4" font-size="17" font-weight="400" fill="#ece8dd">Solar augmentation</text>
+          <text x="0" y="18" text-anchor="middle" font-family="Source Serif 4" font-size="14" font-style="italic" fill="#9dbdb0">contract on existing diesels</text>
+          <text x="0" y="40" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="2" fill="#bdb8a8">$5K–$15K per vehicle</text>
+          <text x="0" y="56" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="2" fill="#9dbdb0" font-weight="600">REPEATABLE</text>
+        </g>
+
+        <!-- outcome 2 (left-center, BRASS — okay/content) -->
+        <g transform="translate(440,330)">
+          <rect x="-140" y="-50" width="280" height="120" fill="#13131a" stroke="#b89968" stroke-width="1.5"/>
+          <text x="0" y="-28" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="2.5" fill="#d4b989" font-weight="600">OUTCOME 02 · CONTENT</text>
+          <text x="0" y="-4" text-anchor="middle" font-family="Source Serif 4" font-size="17" font-weight="400" fill="#ece8dd">One signature build</text>
+          <text x="0" y="18" text-anchor="middle" font-family="Source Serif 4" font-size="14" font-style="italic" fill="#d4b989">Humvee + solar + house battery</text>
+          <text x="0" y="40" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="2" fill="#bdb8a8">$25K–$40K margin</text>
+          <text x="0" y="56" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="2" fill="#d4b989" font-weight="600">YT / IG SIGNATURE</text>
+        </g>
+
+        <!-- outcome 3 (right-center, BRASS — relationship) -->
+        <g transform="translate(740,330)">
+          <rect x="-140" y="-50" width="280" height="120" fill="#13131a" stroke="#b89968" stroke-width="1.5"/>
+          <text x="0" y="-28" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="2.5" fill="#d4b989" font-weight="600">OUTCOME 03 · NETWORK</text>
+          <text x="0" y="-4" text-anchor="middle" font-family="Source Serif 4" font-size="17" font-weight="400" fill="#ece8dd">AZ Collector intro</text>
+          <text x="0" y="18" text-anchor="middle" font-family="Source Serif 4" font-size="14" font-style="italic" fill="#d4b989">Military Vehicle Club · prepper net</text>
+          <text x="0" y="40" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="2" fill="#bdb8a8">RELATIONSHIP CAPITAL</text>
+          <text x="0" y="56" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="2" fill="#d4b989" font-weight="600">REFERRAL ENGINE</text>
+        </g>
+
+        <!-- outcome 4 (right, ALARM — clean walk-away) -->
+        <g transform="translate(1010,330)">
+          <rect x="-140" y="-50" width="280" height="120" fill="#13131a" stroke="#c84a3e" stroke-width="1.5"/>
+          <text x="0" y="-28" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="2.5" fill="#c84a3e" font-weight="600">OUTCOME 04 · CLEAN EXIT</text>
+          <text x="0" y="-4" text-anchor="middle" font-family="Source Serif 4" font-size="17" font-weight="400" fill="#ece8dd">Walk away</text>
+          <text x="0" y="18" text-anchor="middle" font-family="Source Serif 4" font-size="14" font-style="italic" fill="#c84a3e">rust-grade · free-labor request</text>
+          <text x="0" y="40" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="2" fill="#bdb8a8">$8K–$12K BILLED ANYWAY</text>
+          <text x="0" y="56" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="2" fill="#c84a3e" font-weight="600">NO LOSS</text>
+        </g>
+
+        <!-- forbidden zone at bottom -->
+        <line x1="60" y1="490" x2="1120" y2="490" stroke="#5a574d" stroke-width="0.5" stroke-dasharray="3 3" opacity=".5"/>
+        <text x="60" y="510" font-family="JetBrains Mono" font-size="10" letter-spacing="2.5" fill="#c84a3e" font-weight="600">DO NOT · commit to EV conversion of LMTV / 5-ton · math doesn't pencil · see §03 disqualifier</text>
+        <text x="60" y="530" font-family="JetBrains Mono" font-size="10" letter-spacing="2.5" fill="#c84a3e" font-weight="600">DO NOT · accept "free labor for parts" · this is not a service line</text>
+      </svg>
+
+      <div class="tree-legend">
+        <span><i style="background:#7aa08e"></i>Best outcome · service line</span>
+        <span><i style="background:#b89968"></i>Content / network outcome</span>
+        <span><i style="background:#c84a3e"></i>Clean exit · trip still billed</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== SECTION 2 · THE VEHICLES ============== -->
+  <section>
+    <div class="sect-head">
+      <h2>The vehicles at auction · real prices.</h2>
+      <div class="num"><b>02</b> · GovPlanet inventory · June 2026</div>
+    </div>
+    <p class="sect-intro">Currently listed nationally: <b>64 Humvees + 17 LMTVs</b>. A horde of these in the Tucson desert is plausible — <a href="https://www.govplanet.com/for-sale/2-1/2-Ton-Cargo-Trucks-AM-General-M35A2C-2-1/2-Ton-6x6-Cargo-Truck-Arizona/702345/NSN/2320-00-926-0873" target="_blank" rel="noopener">GovPlanet item #702345</a> is an M35A2C currently in Tucson, and <a href="https://www.steelsoldiers.com/threads/jacks-government-surplus.108711/" target="_blank" rel="noopener">Jack's Government Surplus</a> in Tucson sells complete vehicles to repeat buyers. <b>What he probably has is a mix</b> — some running diesels worth augmenting, some rust-grade parts donors.</p>
+
+    <div class="vehicles-card">
+      <div class="vh-row head">
+        <div>Vehicle</div>
+        <div>Auction range</div>
+        <div>Weight</div>
+        <div>EV pencil</div>
+        <div>Solarpunk lane</div>
+      </div>
+      <div class="vh-row">
+        <div class="vh-model"><b>HMMWV / M998</b><small>Humvee</small></div>
+        <div class="vh-cell">$1.5K – $22.5K</div>
+        <div class="vh-cell weight">5,200 lb</div>
+        <div class="vh-status flag">MARGINAL</div>
+        <div class="vh-note">Hyper 9 won't hold up · Tesla salvage drive marginal · <b>solar augmentation works</b> · best content-build candidate</div>
+      </div>
+      <div class="vh-row">
+        <div class="vh-model"><b>M35 / M35A2C</b><small>"deuce-and-a-half"</small></div>
+        <div class="vh-cell">$3.7K – $15K</div>
+        <div class="vh-cell weight">~13,000 lb</div>
+        <div class="vh-status no">NO</div>
+        <div class="vh-note">Diesel-only realistic path · <b>solar augmentation lane</b> · house battery for off-grid camp · regulated tag work</div>
+      </div>
+      <div class="vh-row">
+        <div class="vh-model"><b>LMTV M1078A1</b><small>5-ton tactical</small></div>
+        <div class="vh-cell">$3.2K – $56K</div>
+        <div class="vh-cell weight">19,500 lb</div>
+        <div class="vh-status no">NO</div>
+        <div class="vh-note">Cascadia commercial-vehicle drive only · <b>$60K–$120K parts</b> alone · don't pencil · solar lane only</div>
+      </div>
+      <div class="vh-row">
+        <div class="vh-model"><b>M1083 / FMTV</b><small>medium tactical · 5-ton+</small></div>
+        <div class="vh-cell">no 2026 source</div>
+        <div class="vh-cell weight">~19,500 lb</div>
+        <div class="vh-status no">NO</div>
+        <div class="vh-note">Same disqualifier as LMTV · <b>solar augmentation only</b> · ask prepper for bills of sale</div>
+      </div>
+      <div class="vh-row">
+        <div class="vh-model"><b>M37</b><small>3/4-ton WWII era</small></div>
+        <div class="vh-cell">no 2026 source</div>
+        <div class="vh-cell weight">~6,000 lb</div>
+        <div class="vh-status flag">MARGINAL</div>
+        <div class="vh-note">Borderline Hyper 9 territory · classic / collector content angle · ask if running</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== SECTION 3 · THE DISQUALIFIER ============== -->
+  <section>
+    <div class="sect-head">
+      <h2>Why EV conversion doesn't pencil.</h2>
+      <div class="num"><b>03</b> · The motor math</div>
+    </div>
+    <p class="sect-intro">This is the heart of the brief. <b>It's not that EV conversion of military vehicles is impossible</b> — it's that the consumer-tier motor options don't have the power, and the commercial-tier motors don't have the price point. The gap kills the business case for a job shop.</p>
+
+    <div class="disq-card">
+      <div class="disq-head">The consumer EV-conversion motor doesn't move these vehicles. The commercial motor that does is <em>custom-quote</em>.</div>
+
+      <div class="disq-grid">
+        <div class="disq-side">
+          <div class="lbl">What everybody starts with</div>
+          <h4>NetGain Hyper 9 · ~$5,600 / $6,434 packaged</h4>
+          <p>The default hobbyist EV conversion motor. AC induction, paired with X1 / X144 controllers, sold by EV West and ampREVOLT as turnkey conversion kits. <b>Used for VW Beetle, Porsche 914, Mini, light truck, etc.</b> NetGain themselves warn on the product page:</p>
+          <div class="quote">"Is not a good choice for vehicles with a gross weight of 3,500 lb or more as it will run hot."</div>
+          <p style="margin-top:14px"><b>HMMWV is 5,200 lb. LMTV is 19,500 lb. Math broken at the motor selection.</b></p>
+        </div>
+        <div class="disq-side">
+          <div class="lbl">What 5-ton actually needs</div>
+          <h4>Cascadia HVH410 / iM-425 · custom-quote</h4>
+          <p>The Cascadia iM-425 integrated module (425 kW / 570 hp, HVH410-based) is what actually moves a commercial 5-ton EV. It's a <b>class 6–8 commercial-vehicle drive unit</b> — what BorgWarner sells to bus and delivery-truck OEMs.</p>
+          <div class="quote">No public retail price. Quote-only. Estimated $25K–$45K just for the motor + inverter, based on Cascadia commercial-vehicle positioning. <b>Long lead times, OEM-tier procurement.</b></div>
+          <p style="margin-top:14px"><b>LMTV EV BOM total: $60K–$120K parts</b>. Add 250–400 hours of integration labor at $125–$150/hr. <b>Project cost easily $120K+, sell price uncertain</b>. Margin disappears.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== SECTION 4 · OPPORTUNITY COST ============== -->
+  <section>
+    <div class="sect-head">
+      <h2>The opportunity cost.</h2>
+      <div class="num"><b>04</b> · vs Solarpunk's actual lane</div>
+    </div>
+    <p class="sect-intro">The honest framing for a two-person shop: <b>if Vance does two LMTV EV conversions in a year, that displaces ~10–15 residential installs</b> — the work Solarpunk actually has expertise in (six published field briefs, real installer testimony on HS-LV12KNA, Solis as the preferred default for 3-phase). The opportunity cost is real.</p>
+
+    <div class="opp-card">
+      <div class="opp-grid">
+        <div class="opp-side lose">
+          <div class="lbl">Path A · Military EV conversion (2 LMTVs / year)</div>
+          <h4>Two-person shop, full capacity.</h4>
+          <div class="opp-line"><span class="k">Vehicle (LMTV @ $35K)</span><span class="v">$70,000</span></div>
+          <div class="opp-line"><span class="k">EV BOM (parts $60K–$120K each)</span><span class="v">$180,000</span></div>
+          <div class="opp-line"><span class="k">Labor (~400 hrs × 2 × $125/hr)</span><span class="v">$100,000</span></div>
+          <div class="opp-line"><span class="k">Total cost</span><span class="v">$350,000</span></div>
+          <div class="opp-line"><span class="k">Sell price (uncertain · niche)</span><span class="v">$400K–$440K</span></div>
+          <div class="opp-line total"><span class="k">Annual margin</span><span class="v">$50K–$90K</span></div>
+        </div>
+        <div class="opp-side win">
+          <div class="lbl">Path B · Residential install lane (Vance's actual stack)</div>
+          <h4>50 installs / year achievable.</h4>
+          <div class="opp-line"><span class="k">Average install (HS-LV12KNA · Solis)</span><span class="v">~$30K</span></div>
+          <div class="opp-line"><span class="k">Margin per install</span><span class="v">$5K–$10K</span></div>
+          <div class="opp-line"><span class="k">Installs / year (2-person)</span><span class="v">50</span></div>
+          <div class="opp-line"><span class="k">Plus · solar augmentation contracts (Tucson follow-on)</span><span class="v">$5K–$15K ea.</span></div>
+          <div class="opp-line"><span class="k">Plus · field-brief credibility halo (FB-01 → FB-06)</span><span class="v">referral mult</span></div>
+          <div class="opp-line total"><span class="k">Annual margin</span><span class="v">$250K–$500K</span></div>
+        </div>
+      </div>
+
+      <div class="opp-takeaway">
+        <b>The honest read:</b> EV conversion of LMTV-class military vehicles is a <em>hobbyist content project</em>, not a Solarpunk service line. The Tucson opportunity is real — but the way to capture it is by <b>augmenting his existing diesels with solar + house battery</b>, signing one signature build for content, and treating the trip as <em>relationship + scoping + billed consulting</em>. <em>Not LMTV EV conversion.</em>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== SECTION 5 · THE TRIP STRUCTURE ============== -->
+  <section>
+    <div class="sect-head">
+      <h2>The trip · three days, billable.</h2>
+      <div class="num"><b>05</b> · Structure</div>
+    </div>
+    <p class="sect-intro">Drive to Tucson on his dime — $2,000/day + travel + lodging. <b>Set expectations up front: this is a paid scoping engagement, not a free pitch.</b> If he won't pay for the scope, that's the signal to pass before you book the truck.</p>
+
+    <div class="trip-grid">
+      <div class="trip-card">
+        <div class="day">DAY 01</div>
+        <div class="billable">Billable · $2,000</div>
+        <h4>Vehicle inventory + customer scoping.</h4>
+        <p>Walk the horde with him. Document every vehicle: model, year, running status, condition, titles in hand or not, intended use. <b>Take photographs.</b> Set up a simple spreadsheet — model, weight class, EV feasibility, solar-augmentation fit.</p>
+        <ul>
+          <li><b>Listen for his actual need</b> — keeping diesels running, off-grid camp power, demo build, content angle</li>
+          <li><b>Check for bills of sale</b> · federal Form 97 paperwork · DEMIL Code Q status</li>
+          <li><b>Ask about budget bracket</b> — $5K? $25K? $100K? changes everything</li>
+        </ul>
+      </div>
+      <div class="trip-card">
+        <div class="day">DAY 02</div>
+        <div class="billable">Billable · $2,000</div>
+        <h4>Solar augmentation design + AZ Collector network.</h4>
+        <p>Design a solar augmentation package for his best running diesel. <b>Use the FB-04 / FB-06 stack</b>: rooftop PV, MPPT controller, house battery isolation from starter, USB / 12V / inverter output for camp. Get him a number on the spot — <b>$5K–$15K range</b>.</p>
+        <ul>
+          <li><b>Visit Desert Title &amp; Tag</b> (Tucson) · get current AZ titling timeline + cost for his vehicles</li>
+          <li><b>AZ Military Vehicle Collector's Club intro</b> · referral capital for the next 5 customers</li>
+          <li><b>Identify the one signature-build candidate</b> · likely a Humvee for content</li>
+        </ul>
+      </div>
+      <div class="trip-card">
+        <div class="day">DAY 03</div>
+        <div class="billable">Billable · $2,000</div>
+        <h4>Contract or clean exit.</h4>
+        <p>Either sign a solar-augmentation contract on at least one vehicle (target: $5K–$15K initial, retainer for follow-on), <b>or politely decline the engagement</b> and drive home with relationships, photographs, and one signature-build candidate identified for future work.</p>
+        <ul>
+          <li><b>Decline signal #1</b> · he wants free labor for parts</li>
+          <li><b>Decline signal #2</b> · vehicles are rust-grade across the board</li>
+          <li><b>Decline signal #3</b> · he wants EV conversion of an LMTV at residential pricing</li>
+          <li><b>Decline still leaves you $6K billed</b> · trip was profitable either way</li>
+        </ul>
+      </div>
+      <div class="trip-card">
+        <div class="day">SETUP</div>
+        <div class="billable">Pre-trip · before truck</div>
+        <h4>The conversation that scopes the trip.</h4>
+        <p>Before booking travel, get him on a call. Lay out the structure: <b>$2K/day, three days, paid up front for day one, day two and three billed on completion</b>. If he balks at paying for day one in advance, that's the signal. If he agrees, you've already established the work relationship as professional consulting — not buddy-buddy hobby work.</p>
+        <ul>
+          <li><b>Send a one-page scope letter</b> · what you'll do, what you won't promise, what the outputs are</li>
+          <li><b>Cap travel at $1,500</b> separately invoiced</li>
+          <li><b>Bring Michael</b> if both Solarpunk principals' time is needed · double-bill the day</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== SECTION 6 · RECEIPTS ============== -->
+  <section>
+    <div class="sect-head">
+      <h2>The receipts.</h2>
+      <div class="num"><b>06</b> · Verified sources · 18 cited</div>
+    </div>
+    <p class="sect-intro">Every claim in this brief traces back to one of these. Auction inventory, motor specifications with the manufacturer's own gross-weight warning, EV conversion BOM pricing, AZ titling rules, existing-operator status, content-creator audience data.</p>
+
+    <div class="receipts">
+      <ol>
+        <li><div><div class="what">GovPlanet HMMWV inventory · 64 units listed nationally · auction bids $1,500–$5,000 · Buy-Now $8,000–$22,500 · 2006 M1152 at $22,500 w/ 11,484 mi.</div><div class="meta"><span class="when">GovPlanet · live</span> · <a href="https://www.govplanet.com/Humvees" target="_blank" rel="noopener">govplanet.com/Humvees</a></div></div></li>
+        <li><div><div class="what">GovPlanet LMTV M1078A1 · 17 units listed · auction bids $3,200–$3,800 · Buy-Now $48,000–$56,000.</div><div class="meta"><span class="when">GovPlanet · live</span> · <a href="https://www.govplanet.com/Light+Medium+Tactical+Vehicle+(LMTV)" target="_blank" rel="noopener">govplanet.com/LMTV</a></div></div></li>
+        <li><div><div class="what">M35 deuce market · refurbished running $3,700–$15,000 · historic high $107,800 outlier.</div><div class="meta"><span class="when">Classic.com</span> · <a href="https://www.classic.com/m/am-general/m35/" target="_blank" rel="noopener">classic.com/am-general/m35</a></div></div></li>
+        <li><div><div class="what">Cars &amp; Bids sold 1995 LMTV M1078 for $35,000 on May 13 2025 · real clearing price.</div><div class="meta"><span class="when">Cars &amp; Bids · 2025-05-13</span> · <a href="https://carsandbids.com/search/stewart-stevenson/lmtv" target="_blank" rel="noopener">carsandbids.com</a></div></div></li>
+        <li><div><div class="what">M35A2C currently listed in Tucson · GovPlanet item #702345.</div><div class="meta"><span class="when">GovPlanet · live</span> · <a href="https://www.govplanet.com/for-sale/2-1/2-Ton-Cargo-Trucks-AM-General-M35A2C-2-1/2-Ton-6x6-Cargo-Truck-Arizona/702345/NSN/2320-00-926-0873" target="_blank" rel="noopener">govplanet.com/M35A2C-Tucson</a></div></div></li>
+        <li><div><div class="what">Jack's Government Surplus · Tucson · sells complete vehicles to repeat buyers.</div><div class="meta"><span class="when">SteelSoldiers forum</span> · <a href="https://www.steelsoldiers.com/threads/jacks-government-surplus.108711/" target="_blank" rel="noopener">steelsoldiers.com</a></div></div></li>
+        <li><div><div class="what">NetGain Hyper 9HV · "is not a good choice for vehicles with a gross weight of 3,500 lb or more as it will run hot" — manufacturer warning on product page.</div><div class="meta"><span class="when">ampREVOLT · vendor</span> · <a href="https://amprevolt.com/products/netgain-hyper-9hv-high-voltage-system" target="_blank" rel="noopener">amprevolt.com</a></div></div></li>
+        <li><div><div class="what">EV West Universal Hyper 9 144V package · $6,434 in stock · motor, SME AC-X1 500A controller, Xantrex Link Pro, throttle, chill plate.</div><div class="meta"><span class="when">EV West · current</span> · <a href="https://evwest.com/evw-h9hv-unv-universal-netgain-hyper-9-144v-ev-conversion-package-motor-inverter-throttle-instrument-chill-plate" target="_blank" rel="noopener">evwest.com</a></div></div></li>
+        <li><div><div class="what">Cascadia iM-425 integrated module · 425 kW / 570 hp · HVH410-based · class 6–8 commercial · custom-quote.</div><div class="meta"><span class="when">Cascadia Motion</span> · <a href="https://www.cascadiamotion.com/im-425" target="_blank" rel="noopener">cascadiamotion.com/im-425</a></div></div></li>
+        <li><div><div class="what">Tesla salvage rear drive unit · $1,300–$2,000.</div><div class="meta"><span class="when">Recharged</span> · <a href="https://recharged.com/articles/cost-of-tesla-motor" target="_blank" rel="noopener">recharged.com</a></div></div></li>
+        <li><div><div class="what">EV conversion industry labor · $100–$200/hr · 200+ hours · $20K–$45K labor for standard builds · complex/custom builds &gt; $70K total.</div><div class="meta"><span class="when">Motortopia</span> · <a href="https://www.motortopia.com/the-true-cost-of-ev-conversion/" target="_blank" rel="noopener">motortopia.com</a></div></div></li>
+        <li><div><div class="what">Vancouver shop electrified Hummer H1 conversion · $100K base · $150K+ premium.</div><div class="meta"><span class="when">InsideEVs</span> · <a href="https://insideevs.com/news/724079/naev-hummer-ev-conversion-specs-details/" target="_blank" rel="noopener">insideevs.com</a></div></div></li>
+        <li><div><div class="what">Arizona military vehicle titling — Desert Title &amp; Tag (Tucson) handles Federal Form 97 → AZ title with minimal inspection.</div><div class="meta"><span class="when">Desert Title &amp; Tag</span> · <a href="https://deserttitle.com/military-vehicles-arizona/" target="_blank" rel="noopener">deserttitle.com</a></div></div></li>
+        <li><div><div class="what">Arizona OHV registration cap · ≤80 inches wide · ≤2,500 lb unladen · HMMWV at 85 in. wide and 5,200 lb fails both — OHV not the path.</div><div class="meta"><span class="when">AZ State Parks</span> · <a href="https://azstateparks.com/ohv-laws-regulations" target="_blank" rel="noopener">azstateparks.com</a></div></div></li>
+        <li><div><div class="what">Arizona Military Surplus Vehicle Highway Use Certificate · Form 96-0371A · formal pathway.</div><div class="meta"><span class="when">ADOT</span> · <a href="https://azdot.gov/mvd-doc-lib/military-surplus-vehicle-highway-use-certificate" target="_blank" rel="noopener">azdot.gov</a></div></div></li>
+        <li><div><div class="what">AZ Military Vehicle Collector's Club · in-state buyer community.</div><div class="meta"><span class="when">armytrucks.org</span> · <a href="http://www.armytrucks.org/" target="_blank" rel="noopener">armytrucks.org</a></div></div></li>
+        <li><div><div class="what">Stealth EV explicitly NOT taking new conversions in 2026 · component kits $25K–$60K · referring to dealer network.</div><div class="meta"><span class="when">Stealth EV</span> · <a href="https://stealthev.com/" target="_blank" rel="noopener">stealthev.com</a></div></div></li>
+        <li><div><div class="what">JerryRigEverything EV Humvee project · final cost-reveal video Jan 2024 · 2+ year build timeline · content audience exists but doesn't fund the work alone.</div><div class="meta"><span class="when">YouTube · JerryRigEverything</span> · <a href="https://www.youtube.com/watch?v=VzPXg0_9X7k" target="_blank" rel="noopener">youtube.com/watch?v=VzPXg0_9X7k</a></div></div></li>
+      </ol>
+    </div>
+
+    <p class="sect-intro" style="margin-top:24px;font-size:13px;color:var(--faint);letter-spacing:.04em;font-style:italic">
+      <b style="color:var(--sand);font-style:normal">Data gaps flagged ·</b> M1083 / M37 / M809 2026 auction pricing · Cascadia HVH410 retail price · current 2026 DLA disposal restriction text · AZ Form 96-0371A full requirements (PDF blocked) · MVPA/AMVCC membership counts. None of these change the recommendation.<br><br>
+      <b style="color:var(--brass-2);font-style:normal">Honest niche size ·</b> Realistic national civilian military-EV conversion completions are <b style="color:var(--bone-2);font-style:normal">under 50 units / year</b>, extrapolated from the absence of dedicated shops and the visibility of every single JerryRigEverything-tier build. This is hobbyist / prepper / film-prop territory — not a defensible service category. The Tucson opportunity is best captured as <b style="color:var(--bone-2);font-style:normal">solar augmentation work on existing diesels</b>, billed scoping consulting, and one signature content build for the brand halo.
+    </p>
+  </section>
+
+  <!-- ============== FOOTER ============== -->
+  <footer>
+    <div>
+      <b>Solarpunk Solutions</b><br>
+      Weaverville · Asheville NC<br>
+      <a href="https://solarpunk-asheville.vercel.app" target="_blank" rel="noopener">solarpunk-asheville.vercel.app</a>
+    </div>
+    <div class="meta">
+      <b>Field Brief · FB-TUCSON-08</b><br>
+      Prepared 2026-06-12 · trip decision for Vance + Michael<br>
+      <a href="https://solarpunk-field-briefs.vercel.app" target="_blank" rel="noopener">solarpunk-field-briefs.vercel.app</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
